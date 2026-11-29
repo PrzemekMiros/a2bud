@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import ContactIcon from '../components/ContactIcon.astro';
 import { services } from '../data/services';
 ---
-<Layout title="Kontakt i wycena remontu — A2BUD Warszawa" description="Porozmawiajmy o Twojej inwestycji. A2BUD, Warszawa i okolice. Telefon 792 698 858 lub 730 340 032. E-mail: biuro01.a2bud@gmail.com.">
+<Layout title="Kontakt i wycena remontu - A2BUD Warszawa" description="Porozmawiajmy o Twojej inwestycji. A2BUD, Warszawa i okolice. Telefon 792 698 858 lub 730 340 032. E-mail: biuro01.a2bud@gmail.com.">
   <section class="page-intro contact-intro container">
     <div class="contact-intro-copy">
       <p class="eyebrow">A2BUD / KONTAKT</p>
@@ -86,7 +86,7 @@ const form = document.querySelector<HTMLFormElement>('#contact-form');
 const select = document.querySelector<HTMLSelectElement>('#service');
 const selected = new URLSearchParams(window.location.search).get('usluga');
 if(select && selected && Array.from(select.options).some(option => option.value === selected)) select.value = selected;
-form?.addEventListener('submit', event => { event.preventDefault(); if(!form.reportValidity()) return; const data = new FormData(form); const files = document.querySelector<HTMLInputElement>('#attachments')?.files; const names = files ? Array.from(files).map(file => file.name).join(', ') : ''; const service = select?.selectedOptions[0]?.textContent || ''; const body = `Dzień dobry,\n\nProszę o kontakt w sprawie inwestycji.\n\nImię i nazwisko: ${data.get('name')}\nTelefon: ${data.get('phone')}\nE-mail: ${data.get('email')}\nUsługa: ${service}\nLokalizacja: ${data.get('location')}\n\nOpis prac:\n${data.get('description')}${names ? `\n\nPliki do dołączenia ręcznie: ${names}` : ''}`; window.location.href = `mailto:biuro01.a2bud@gmail.com?subject=${encodeURIComponent(`Zapytanie A2BUD — ${service}`)}&body=${encodeURIComponent(body)}`; const status = document.querySelector('#form-status'); if(status) status.textContent = 'Przygotowano wiadomość do otwarcia w programie pocztowym. Zapytanie nie zostało wysłane przez stronę. Sprawdź treść, dołącz wybrane pliki i wyślij e-mail. Jeśli program się nie otworzył, napisz bezpośrednio na biuro01.a2bud@gmail.com.'; });
+form?.addEventListener('submit', event => { event.preventDefault(); if(!form.reportValidity()) return; const data = new FormData(form); const files = document.querySelector<HTMLInputElement>('#attachments')?.files; const names = files ? Array.from(files).map(file => file.name).join(', ') : ''; const service = select?.selectedOptions[0]?.textContent || ''; const body = `Dzień dobry,\n\nProszę o kontakt w sprawie inwestycji.\n\nImię i nazwisko: ${data.get('name')}\nTelefon: ${data.get('phone')}\nE-mail: ${data.get('email')}\nUsługa: ${service}\nLokalizacja: ${data.get('location')}\n\nOpis prac:\n${data.get('description')}${names ? `\n\nPliki do dołączenia ręcznie: ${names}` : ''}`; window.location.href = `mailto:biuro01.a2bud@gmail.com?subject=${encodeURIComponent(`Zapytanie A2BUD - ${service}`)}&body=${encodeURIComponent(body)}`; const status = document.querySelector('#form-status'); if(status) status.textContent = 'Przygotowano wiadomość do otwarcia w programie pocztowym. Zapytanie nie zostało wysłane przez stronę. Sprawdź treść, dołącz wybrane pliki i wyślij e-mail. Jeśli program się nie otworzył, napisz bezpośrednio na biuro01.a2bud@gmail.com.'; });
 </script>
 
 <style>

@@ -1,0 +1,93 @@
+---
+const stages = [
+  { number: '01', title: 'Budowa', src: '/img/services/1/WhatsApp%20Image%202026-11-15%20at%2019.09.36%20(1).jpeg', alt: 'Murowane ściany domu w trakcie budowy', width: 1278, height: 831 },
+  { number: '02', title: 'Remont', src: '/img/services/2/WhatsApp%20Image%202026-11-15%20at%2019.09.26%20(4).jpeg', alt: 'Jasne wnętrze po kompleksowym remoncie', width: 1024, height: 683 },
+  { number: '03', title: 'Wykończenie', src: '/img/services/3/WhatsApp%20Image%202026-11-15%20at%2019.09.23%20(6).jpeg', alt: 'Nowoczesna kuchnia z wyspą i otwartą strefą dzienną', width: 1536, height: 1024 },
+];
+---
+
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> A2BUD · WARSZAWA I OKOLICE</p>
+      <h1>Budujemy.<br />Remontujemy.<br /><span class="heading-first-line">Wykańczamy.</span></h1>
+      <p class="hero-description">Prowadzimy inwestycje od pierwszych prac budowlanych aż po gotowe, dopracowane wnętrze. Jeden zespół, jeden standard i pełna odpowiedzialność za realizację.</p>
+      <div class="hero-actions">
+        <a class="button" href="/kontakt/">Zapytaj o wycenę <span>↗</span></a>
+        <a class="secondary-link" href="/realizacje/">Zobacz realizacje <span>→</span></a>
+      </div>
+    </div>
+
+    <div class="stage-gallery" aria-label="Zakres realizacji A2BUD">
+      {stages.map((stage) => (
+        <article class="stage-card">
+          <img src={stage.src} alt={stage.alt} width={stage.width} height={stage.height} loading="eager" decoding="async" />
+          <span class="stage-shade"></span>
+          <span class="stage-number">{stage.number}</span>
+        </article>
+      ))}
+    </div>
+  </div>
+
+  <div class="audience-strip">
+    <div class="container">
+      <span>Twój projekt. Nasze możliwości.</span>
+      <span>Klienci indywidualni</span><i>+</i><span>Firmy</span><i>+</i><span>Deweloperzy</span>
+      <a href="#o-firmie" aria-label="Przejdź do informacji o firmie">↓</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position:relative; min-height:min(860px,100svh); overflow:hidden; isolation:isolate; background:linear-gradient(118deg,#0b1218 0%,#101b25 48%,#102d4b 100%); color:white; }
+  .hero::before { content:''; position:absolute; z-index:-1; inset:0; background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:64px 64px; mask-image:linear-gradient(90deg,#000,transparent 68%); }
+  .hero::after { content:''; position:absolute; z-index:-1; inset:0; transform:translateY(10%); pointer-events:none; opacity:.9; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1900 860' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%2372afff' stop-opacity='0'/%3E%3Cstop offset='.48' stop-color='%2372afff' stop-opacity='.16'/%3E%3Cstop offset='.82' stop-color='%2372afff' stop-opacity='.56'/%3E%3Cstop offset='1' stop-color='%230069f3' stop-opacity='.72'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.45' stop-color='%239fc9ff' stop-opacity='.2'/%3E%3Cstop offset='1' stop-color='%2372afff' stop-opacity='.48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-40 270H890c110 0 162-34 214-122l70-118' fill='none' stroke='url(%23a)' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M-40 650H720c135 0 198-35 258-102 58-64 110-76 205-76h382c116 0 196 54 264 162' fill='none' stroke='url(%23b)' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M1184 472h760' fill='none' stroke='%23ffffff' stroke-opacity='.12' stroke-width='1.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); background-position:center; background-repeat:no-repeat; background-size:100% 100%; mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.35) 28%,#000 55%,#000 100%); }
+  .hero-glow { position:absolute; z-index:-1; width:620px; height:620px; left:-280px; bottom:-360px; border-radius:50%; background:rgba(0,105,243,.22); filter:blur(90px); }
+  .hero-grid { display:grid; grid-template-columns:minmax(400px,.86fr) minmax(600px,1.14fr); gap:clamp(52px,6vw,104px); align-items:center; min-height:inherit; padding-block:132px 110px; }
+  .hero-copy { max-width:590px; }
+  .hero :global(.eyebrow) { color:rgba(255,255,255,.68); }
+  .hero :global(.status-dot) { box-shadow:0 0 0 5px rgba(0,105,243,.16); }
+  .hero h1 { color:white; font-size:clamp(48px,4.35vw,66px); line-height:1.06; letter-spacing:-.055em; }
+  .hero :global(.hero-description) { max-width:480px; margin:30px 0 34px; color:rgba(255,255,255,.7); font-size:14px; }
+  .hero :global(.hero-actions) { gap:30px; }
+  .hero :global(.secondary-link) { color:white; }
+  .hero :global(.secondary-link:hover) { color:#70adff; }
+
+  .stage-gallery { display:grid; grid-template-columns:1.18fr .82fr; grid-template-rows:1fr 1fr; gap:12px; height:min(570px,64svh); min-height:460px; }
+  .stage-card { position:relative; min-width:0; overflow:hidden; border:1px solid rgba(255,255,255,.14); background:#1c252c; isolation:isolate; }
+  .stage-card:first-child { grid-row:1 / -1; }
+  .stage-card img { width:100%; height:100%; object-fit:cover; }
+  .stage-card:first-child img { object-position:50% 50%; }
+  .stage-card:nth-child(2) img { object-position:53% 50%; }
+  .stage-card:last-child img { object-position:55% 50%; }
+  .stage-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(4,10,15,.34),transparent 44%,rgba(4,10,15,.82)); }
+  .stage-number { position:absolute; top:18px; left:18px; font-size:9px; letter-spacing:1.6px; color:rgba(255,255,255,.72); }
+
+  .audience-strip { position:absolute; z-index:2; right:0; bottom:0; left:0; border-color:rgba(255,255,255,.18); background:rgba(8,14,19,.72); color:white; backdrop-filter:blur(12px); }
+  .audience-strip :global(.container > span:first-child) { color:rgba(255,255,255,.58); }
+  .audience-strip :global(i) { color:#70adff; }
+  .audience-strip :global(a) { border-color:rgba(255,255,255,.28); }
+  .audience-strip :global(a:hover) { background:white; color:var(--ink); }
+
+  @media(max-width:1100px) {
+    .hero-grid { grid-template-columns:minmax(350px,.8fr) minmax(480px,1.2fr); gap:42px; }
+    .hero h1 { font-size:clamp(46px,5.2vw,58px); }
+    .stage-gallery { height:520px; }
+  }
+  @media(max-width:850px) {
+    .hero { min-height:auto; }
+    .hero-grid { grid-template-columns:1fr; gap:46px; padding-block:130px 150px; }
+    .hero-copy { max-width:640px; }
+    .stage-gallery { height:480px; min-height:0; }
+  }
+  @media(max-width:600px) {
+    .hero-grid { gap:36px; padding-block:118px 168px; }
+    .hero h1 { font-size:clamp(38px,10.5vw,48px); }
+    .hero :global(.hero-description) { margin-block:24px 28px; font-size:12px; line-height:1.75; }
+    .hero :global(.hero-actions) { gap:16px; }
+    .stage-gallery { grid-template-columns:1fr 1fr; grid-template-rows:1.15fr .85fr; gap:9px; height:430px; }
+    .stage-card:first-child { grid-column:1 / -1; grid-row:1; }
+    .stage-number { top:13px; left:13px; }
+  }
+</style>

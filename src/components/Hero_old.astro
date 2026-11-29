@@ -1,0 +1,38 @@
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> A2BUD · WARSZAWA I OKOLICE</p>
+      <h1>Budujemy<br />Remontujemy<br /><span>Wykańczamy</span></h1>
+      <p class="hero-description">Kompleksowe usługi budowlane i wykończeniowe w Warszawie i okolicach. Od projektu i prac budowlanych po dopracowane w każdym detalu wnętrza.</p>
+      <div class="hero-actions">
+        <a class="button" href="/kontakt/">Zapytaj o wycenę <span>↗</span></a>
+        <a class="secondary-link" href="/uslugi/">Poznaj nasze usługi <span>→</span></a>
+      </div>
+      <div class="hero-note"><span class="tiny-line"></span> JEDEN PARTNER. KOMPLEKSOWA REALIZACJA.</div>
+    </div>
+    <div class="hero-visual">
+      <img
+        class="hero-photo"
+        src="/img/services/3/WhatsApp%20Image%202026-11-15%20at%2019.09.23%20(7).jpeg"
+        alt="Jasny salon z jadalnią, dekoracyjnym sufitem i drewnianą podłogą"
+        width="1200"
+        height="800"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="visual-top"><span>OD KONCEPCJI DO REALIZACJI</span><span>01 / A2BUD</span></div>
+      <div class="visual-bottom"><span>Przestrzeń dla<br /><strong>Twoich planów.</strong></span></div>
+      <span class="vertical-note">BUDOWNICTWO / REMONTY / WYKOŃCZENIA</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-photo { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:58% 50%; }
+  .hero-visual::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg,rgba(19,23,26,.65) 0%,rgba(19,23,26,.08) 30%,rgba(19,23,26,.12) 55%,rgba(19,23,26,.82) 100%); pointer-events:none; }
+  .hero-visual .visual-top,.hero-visual .visual-bottom { z-index:1; }
+  .hero-visual .visual-top { color:#fff; }
+  .hero-visual .visual-bottom strong { color:#e0e3e5; }
+  .hero-visual .visual-arrow { background:#13171a66; border-color:#ffffff70; }
+</style>

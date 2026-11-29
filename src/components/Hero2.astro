@@ -1,0 +1,116 @@
+<section class="hero">
+  <img
+    class="hero-photo"
+    src="/img/services/3/WhatsApp%20Image%202026-11-15%20at%2019.09.23%20(6).jpeg"
+    alt="Nowoczesna jasna kuchnia z wyspą i otwartą strefą dzienną"
+    width="1536"
+    height="1024"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="status-dot"></span> A2BUD · WARSZAWA I OKOLICE</p>
+      <h1>Budujemy<br />Remontujemy<br /><span class="heading-first-line">Wykańczamy</span></h1>
+      <p class="hero-description">Kompleksowe usługi budowlane i wykończeniowe w Warszawie i okolicach. Od projektu i prac budowlanych po dopracowane w każdym detalu wnętrza.</p>
+      <div class="hero-actions">
+        <a class="button" href="/kontakt/">Zapytaj o wycenę <span>↗</span></a>
+        <a class="secondary-link" href="/uslugi/">Poznaj nasze usługi <span>→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="audience-strip">
+    <div class="container">
+      <span>Twój projekt. Nasze możliwości.</span>
+      <span>Klienci indywidualni</span><i>+</i>
+      <span>Firmy</span><i>+</i>
+      <span>Deweloperzy</span>
+      <a href="#o-firmie" aria-label="Przejdź do informacji o firmie">↓</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: min(820px, 100svh);
+    padding: 0;
+    overflow: hidden;
+    color: white;
+    isolation: isolate;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(5, 12, 24, .94) 0%, rgba(5, 15, 31, .82) 31%, rgba(5, 15, 31, .4) 57%, rgba(5, 15, 31, .12) 100%),
+      linear-gradient(0deg, rgba(5, 12, 24, .72) 0%, transparent 42%);
+    pointer-events: none;
+  }
+
+  .hero-photo {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 57% 50%;
+  }
+
+  .hero-grid {
+    position: relative;
+    grid-template-columns: minmax(0, 620px) 1fr;
+    align-items: center;
+    min-height: inherit;
+    padding-block: 118px 108px;
+  }
+
+  .hero-copy { position: relative; z-index: 1; width: min(100%, 590px); padding: 0; }
+  .hero :global(.eyebrow),
+  .hero :global(.hero-description),
+  .hero :global(.hero-note) { color: rgba(255, 255, 255, .82); }
+  .hero :global(h1) { max-width: 580px; color: white; font-size:clamp(44px, 3.8vw, 58px); line-height:1.06; text-shadow:0 3px 32px rgba(0,0,0,.32); }
+  .hero :global(.hero-description) { max-width: 470px; margin-block: 30px 34px; font-size: 14px; }
+  .hero :global(.hero-actions) { gap: 30px; }
+  .hero :global(.secondary-link) { color: white; }
+  .hero :global(.secondary-link:hover) { color: #9bc6ff; }
+
+  .audience-strip {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-color: rgba(255, 255, 255, .24);
+    background: rgba(9, 13, 16, .18);
+    color: white;
+    backdrop-filter: blur(3px);
+  }
+  .audience-strip :global(.container > span:first-child) { color: rgba(255, 255, 255, .66); }
+  .audience-strip :global(i) { color: #70adff; }
+  .audience-strip :global(a) { border-color: rgba(255, 255, 255, .34); }
+  .audience-strip :global(a:hover) { background: white; color: var(--ink); }
+
+  @media (max-width: 850px) {
+    .hero { min-height: 720px; }
+    .hero-grid { grid-template-columns: minmax(0, 540px) 1fr; padding-block: 104px 96px; }
+    .hero :global(h1) { font-size: clamp(48px, 7vw, 64px); }
+    .hero::after { background: linear-gradient(90deg, rgba(9, 13, 16, .9) 0%, rgba(9, 13, 16, .68) 58%, rgba(9, 13, 16, .2) 100%), linear-gradient(0deg, rgba(9, 13, 16, .6), transparent 45%); }
+  }
+
+  @media (max-width: 600px) {
+    .hero { min-height: 720px; }
+    .hero-grid { display: flex; align-items: flex-end; padding-block: 52px 142px; }
+    .hero-copy { width: 100%; }
+    .hero-photo { object-position: 58% 50%; }
+    .hero::after { background: linear-gradient(0deg, rgba(5,12,24,.96) 0%, rgba(5,15,31,.78) 58%, rgba(5,15,31,.28) 100%); }
+    .hero :global(h1) { font-size: clamp(43px, 12vw, 58px); }
+    .hero :global(.hero-description) { font-size: 12px; line-height: 1.75; }
+  }
+</style>

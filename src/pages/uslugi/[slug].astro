@@ -14,7 +14,7 @@ const { service, i } = Astro.props;
 const related = [services[(i + 1) % services.length], services[(i + 2) % services.length]];
 const gallery = getServiceGallery(service.slug);
 ---
-<Layout title={`${service.name} Warszawa | A2BUD`} description={`${service.description} A2BUD — Warszawa i okolice. Skontaktuj się z nami i omów zakres prac.`}>
+<Layout title={`${service.name} Warszawa | A2BUD`} description={`${service.description} A2BUD - Warszawa i okolice. Skontaktuj się z nami i omów zakres prac.`}>
   <section class="page-intro container">
     <a class="eyebrow" href="/uslugi/">← WSZYSTKIE USŁUGI / {String(i + 1).padStart(2, '0')}</a>
     <h1>{service.name}</h1>

@@ -4,7 +4,7 @@ import CTA from '../components/CTA.astro';
 ---
 
 <Layout
-  title="Nasz zespół — A2BUD | Firma budowlana w Warszawie"
+  title="Nasz zespół - A2BUD | Firma budowlana w Warszawie"
   description="Poznaj zespół A2BUD: projektantów wnętrz, specjalistów branżowych, brygadzistów i wykwalifikowanych fachowców."
 >
   <section class="page-intro container team-intro">
@@ -13,6 +13,11 @@ import CTA from '../components/CTA.astro';
     <p>
       Zespół A2BUD łączy kompetencje projektowe, techniczne i wykonawcze. Tworzą go projektanci wnętrz, specjaliści branżowi, brygadziści oraz wykwalifikowani fachowcy. Wspólnie odpowiadamy za to, aby koncepcja, rozwiązania techniczne i wykonanie tworzyły spójną całość.
     </p>
+    <div class="team-intro-meta" aria-label="Kompetencje zespołu">
+      <span><strong>01</strong> Projekt</span>
+      <span><strong>02</strong> Koordynacja</span>
+      <span><strong>03</strong> Wykonanie</span>
+    </div>
   </section>
 
   <section class="section leadership-section">
@@ -28,16 +33,16 @@ import CTA from '../components/CTA.astro';
       </div>
       <div class="leadership-grid">
         <article>
-          <h3>Aleksander Wiewiórowski</h3>
-          <p>Prezes Zarządu <span aria-hidden="true">|</span> Współzałożyciel A2BUD</p>
+          <div class="leader-mark" aria-hidden="true">AW</div>
+          <div><span class="leader-number">01 / ZARZĄD</span><h3>Aleksander Wiewiórowski</h3><p>Prezes Zarządu <span aria-hidden="true">/</span> Współzałożyciel A2BUD</p></div>
         </article>
         <article>
-          <h3>Artur Parafiński</h3>
-          <p>Wiceprezes Zarządu <span aria-hidden="true">|</span> Współzałożyciel A2BUD</p>
+          <div class="leader-mark" aria-hidden="true">AP</div>
+          <div><span class="leader-number">02 / ZARZĄD</span><h3>Artur Parafiński</h3><p>Wiceprezes Zarządu <span aria-hidden="true">/</span> Współzałożyciel A2BUD</p></div>
         </article>
       </div>
       <div class="leadership-copy">
-        <p>Zależy nam na budowaniu trwałych relacji — takich, w których dobrze przeprowadzona inwestycja staje się początkiem kolejnej współpracy.</p>
+        <p>Zależy nam na budowaniu trwałych relacji - takich, w których dobrze przeprowadzona inwestycja staje się początkiem kolejnej współpracy.</p>
       </div>
     </div>
   </section>
@@ -47,9 +52,10 @@ import CTA from '../components/CTA.astro';
       <div>
         <p class="eyebrow">OD KONCEPCJI DO REALIZACJI</p>
         <h2>Wsparcie projektowe<br />i doradztwo</h2>
+        <span class="support-index" aria-hidden="true">A2 / 01</span>
       </div>
       <div>
-        <p>Nasi projektanci pomagają nadać inwestycji właściwy kierunek — od układu funkcjonalnego, przez dobór materiałów, po szczegóły wykończenia.</p>
+        <p>Nasi projektanci pomagają nadać inwestycji właściwy kierunek - od układu funkcjonalnego, przez dobór materiałów, po szczegóły wykończenia.</p>
         <p>Współpraca projektantów z zespołem wykonawczym pozwala już na etapie przygotowań ocenić proponowane rozwiązania pod kątem estetyki, trwałości i możliwości technicznych. Dzięki temu klient podejmuje świadome decyzje, a projekt staje się konkretną podstawą do realizacji.</p>
       </div>
     </div>
@@ -70,9 +76,73 @@ import CTA from '../components/CTA.astro';
 
   <section class="team-summary">
     <div class="container">
-      <p>Tak organizujemy obsługę inwestycji mieszkaniowych i komercyjnych — zapewniając klientom wsparcie od pierwszych ustaleń projektowych aż po odbiór gotowych wnętrz.</p>
+      <p>Tak organizujemy obsługę inwestycji mieszkaniowych i komercyjnych - zapewniając klientom wsparcie od pierwszych ustaleń projektowych aż po odbiór gotowych wnętrz.</p>
     </div>
   </section>
 
   <CTA />
 </Layout>
+
+<style>
+  .team-intro { padding-top: 96px; padding-bottom: 72px; }
+  .team-intro h1 { max-width: 860px; }
+  .team-intro > p:last-of-type { max-width: 780px; }
+  .team-intro-meta { position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); max-width:760px; margin-top:46px; border-block:1px solid var(--line); }
+  .team-intro-meta span { display:flex; align-items:center; gap:16px; padding:18px 22px 18px 0; color:#454e55; font-size:11px; }
+  .team-intro-meta span + span { border-left:1px solid var(--line); padding-left:22px; }
+  .team-intro-meta strong { color:var(--accent-dark); font-size:9px; letter-spacing:1.4px; }
+
+  .leadership-section { position:relative; overflow:hidden; background:linear-gradient(135deg,#fff 0%,#fff 62%,#f2f7fd 100%); }
+  .leadership-section::after { content:''; position:absolute; right:-180px; bottom:-290px; width:520px; height:520px; border:1px solid rgba(0,105,243,.18); border-radius:50%; box-shadow:0 0 0 70px rgba(0,105,243,.035),0 0 0 140px rgba(0,105,243,.025); pointer-events:none; }
+  .leadership-section :global(.container) { position:relative; z-index:1; }
+  .leadership-heading h2 { font-size:clamp(32px,3vw,44px); }
+  .leadership-heading > div:last-child { padding-top:18px; border-top:1px solid var(--line); }
+  .leadership-heading > div:last-child p { margin:0; max-width:570px; }
+  .leadership-grid { gap:18px; }
+  .leadership-grid article { display:grid; grid-template-columns:72px 1fr; gap:24px; align-items:center; min-height:164px; padding:28px; background:rgba(255,255,255,.82); border-color:#d7e0e8; transition:transform .25s,border-color .25s,box-shadow .25s; }
+  .leadership-grid article:hover { transform:translateY(-4px); border-color:#8cbcf9; box-shadow:0 18px 45px rgba(20,46,71,.08); }
+  .leader-mark { display:grid; place-items:center; width:72px; height:72px; background:#10171d; color:white; font:600 19px Manrope,sans-serif; letter-spacing:-.04em; }
+  .leader-number { display:block; margin-bottom:11px; color:var(--accent-dark); font-size:8px; letter-spacing:1.5px; }
+  .leadership-grid h3 { font-size:21px; }
+  .leadership-grid p { line-height:1.65; }
+  .leadership-copy { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); }
+  .leadership-copy::before { content:'↗'; color:var(--accent); font-size:26px; }
+  .leadership-copy p { grid-column:2; font-size:15px; line-height:1.8; }
+
+  .team-support-grid { position:relative; }
+  .team-support-grid > div:first-child { position:relative; padding:42px; background:#10171d; color:white; overflow:hidden; }
+  .team-support-grid > div:first-child::after { content:''; position:absolute; right:-70px; bottom:-90px; width:220px; height:220px; border:1px solid rgba(114,175,255,.35); border-radius:50%; box-shadow:0 0 0 42px rgba(114,175,255,.06); }
+  .team-support-grid > div:first-child .eyebrow { color:#72afff; }
+  .support-index { position:absolute; right:24px; top:24px; color:rgba(255,255,255,.38); font-size:8px; letter-spacing:1.5px; }
+  .team-support-grid > div:last-child { align-self:center; }
+  .team-support-grid > div:last-child p:first-child { font-size:17px; line-height:1.7; color:var(--ink); }
+
+  .team-areas { gap:24px; }
+  .team-areas article { position:relative; min-height:330px; padding:34px; border:1px solid var(--line); background:white; }
+  .team-areas article::after { content:'↗'; position:absolute; right:28px; top:26px; color:var(--accent); font-size:22px; }
+  .team-areas article .eyebrow { display:block; margin-bottom:54px; }
+  .team-areas h2 { font-size:clamp(25px,2.3vw,32px); }
+  .team-areas p { margin-bottom:0; }
+  .team-summary { padding-top:20px; }
+  .team-summary > div { display:grid; grid-template-columns:100px minmax(0,790px); gap:38px; }
+  .team-summary > div::before { content:'A2BUD'; padding-top:8px; color:var(--accent-dark); font-size:9px; letter-spacing:1.7px; }
+
+  @media(max-width:850px) {
+    .leadership-heading { gap:45px; }
+    .team-support-grid > div:first-child { padding:34px; }
+  }
+  @media(max-width:600px) {
+    .team-intro { padding-top:58px; padding-bottom:50px; }
+    .team-intro-meta { grid-template-columns:1fr; margin-top:34px; }
+    .team-intro-meta span + span { border-left:0; border-top:1px solid var(--line); padding-left:0; }
+    .leadership-grid article { grid-template-columns:56px 1fr; gap:18px; min-height:138px; padding:22px; }
+    .leader-mark { width:56px; height:56px; font-size:16px; }
+    .leadership-grid h3 { font-size:18px; }
+    .leadership-copy::before { display:none; }
+    .leadership-copy p { grid-column:1; }
+    .team-support-grid > div:first-child { padding:30px 24px; min-height:250px; }
+    .team-areas article { min-height:0; padding:26px 22px; }
+    .team-areas article .eyebrow { margin-bottom:34px; }
+    .team-summary > div { grid-template-columns:1fr; gap:15px; }
+  }
+</style>

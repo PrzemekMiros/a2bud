@@ -75,7 +75,7 @@
     dialog.close();
     const status = document.querySelector('#consent-status');
     status.hidden = persisted;
-    status.textContent = persisted ? '' : 'Wybór zastosowano. Przeglądarka nie pozwoliła go zapisać — przy kolejnej wizycie zapytamy ponownie.';
+    status.textContent = persisted ? '' : 'Wybór zastosowano. Przeglądarka nie pozwoliła go zapisać - przy kolejnej wizycie zapytamy ponownie.';
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTab(index));
