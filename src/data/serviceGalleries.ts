@@ -4,7 +4,7 @@ type GallerySelection = { project: number; images?: number[] };
 
 const selections: Record<string, GallerySelection[]> = {
   'roboty-budowlane': [
-    { project: 5 }, { project: 9 }, { project: 11 }, { project: 12, images: [0, 1, 2, 3] },
+    { project: 9 }, { project: 11 }, { project: 12, images: [0, 1, 2, 3] },
     { project: 13, images: [0, 1, 2, 3] }, { project: 14, images: [0, 1, 2] }, { project: 17 }
   ],
   'projektowanie-wnetrz': [
