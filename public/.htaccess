@@ -1,4 +1,5 @@
 DirectoryIndex index.html
+AddDefaultCharset UTF-8
 
 AddType text/markdown .md
 AddType text/markdown .txt

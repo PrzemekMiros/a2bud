@@ -1,18 +1,31 @@
-�<?php
+<?php
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
+register_shutdown_function(static function (): void {
+    $error = error_get_last();
+    if ($error !== null && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'message' => 'Wewnętrzny błąd serwera formularza.']);
+    }
+});
+
+function text_length(string $value): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['ok' => false, 'message' => 'Niedozwolona metoda 9=�&dania.']);
+    echo json_encode(['ok' => false, 'message' => 'Niedozwolona metoda żądania.']);
     exit;
 }
 
 $honeypot = trim((string) ($_POST['website'] ?? ''));
 if ($honeypot !== '') {
-    echo json_encode(['ok' => true, 'message' => 'Dzi�"kujemy za wiadomo9:�!.']);
+    echo json_encode(['ok' => true, 'message' => 'Dziękujemy za wiadomość.']);
     exit;
 }
 
@@ -23,15 +36,15 @@ $service = trim((string) ($_POST['service'] ?? ''));
 $location = trim((string) ($_POST['location'] ?? ''));
 $description = trim((string) ($_POST['description'] ?? ''));
 
-if ($name === '' || mb_strlen($name) > 120 || $phone === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $service === '' || $location === '' || mb_strlen($location) > 180 || mb_strlen($description) < 20 || mb_strlen($description) > 2500) {
+if ($name === '' || text_length($name) > 120 || $phone === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $service === '' || $location === '' || text_length($location) > 180 || text_length($description) < 20 || text_length($description) > 2500) {
     http_response_code(422);
-    echo json_encode(['ok' => false, 'message' => 'Sprawd9_ wymagane pola formularza.']);
+    echo json_encode(['ok' => false, 'message' => 'Sprawdź wymagane pola formularza.']);
     exit;
 }
 
 $recipient = 'kontakt@przemekmiros.pl';
 $subject = 'Zapytanie A2BUD - ' . $service;
-$body = "Imi�" i nazwisko: {$name}\nTelefon: {$phone}\nE-mail: {$email}\nUs9uga: {$service}\nLokalizacja: {$location}\n\nOpis prac:\n{$description}";
+$body = "Imię i nazwisko: {$name}\nTelefon: {$phone}\nE-mail: {$email}\nUsługa: {$service}\nLokalizacja: {$location}\n\nOpis prac:\n{$description}";
 $headers = [
     'From: formularz@a2bud.pl',
     'Reply-To: ' . $email,
@@ -43,8 +56,8 @@ $sent = mail($recipient, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, i
 
 if (!$sent) {
     http_response_code(503);
-    echo json_encode(['ok' => false, 'message' => 'Nie uda9o si�" wys9a�! wiadomo9:ci. SprBbuj ponownie lub zadzwo9.']);
+    echo json_encode(['ok' => false, 'message' => 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń.']);
     exit;
 }
 
-echo json_encode(['ok' => true, 'message' => 'Dzi�"kujemy. Wiadomo9:�! zosta9a wys9ana.']);
+echo json_encode(['ok' => true, 'message' => 'Dziękujemy. Wiadomość została wysłana.']);

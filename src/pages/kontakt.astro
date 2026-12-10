@@ -1,4 +1,4 @@
-�---
+---
 import Layout from '../layouts/Layout.astro';
 import ContactIcon from '../components/ContactIcon.astro';
 import { services } from '../data/services';
@@ -8,7 +8,7 @@ import { services } from '../data/services';
     <div class="contact-intro-copy">
       <p class="eyebrow">A2BUD / KONTAKT</p>
       <h1><span class="heading-first-line">Porozmawiajmy</span><br/>o Twojej inwestycji</h1>
-      <p>Masz pomys9, projekt lub pytanie? ZrBbmy pierwszy krok.</p>
+      <p>Masz pomysł, projekt lub pytanie? Zróbmy pierwszy krok.</p>
     </div>
     <svg class="contact-flow-lines" viewBox="0 0 1900 480" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -33,10 +33,10 @@ import { services } from '../data/services';
   <section class="section muted">
     <div class="container contact-grid">
       <aside>
-        <p class="eyebrow">JESTE9aMY DO TWOJEJ DYSPOZYCJI</p>
-        <h2><span class="heading-first-line">Dobry pocztek?</span><br/>Rozmowa</h2>
+        <p class="eyebrow">JESTEŚMY DO TWOJEJ DYSPOZYCJI</p>
+        <h2><span class="heading-first-line">Dobry początek?</span><br/>Rozmowa</h2>
         <div class="contact-block">
-          <h3>Zadzwo9</h3>
+          <h3>Zadzwoń</h3>
           <a href="tel:+48792698858"><ContactIcon name="phone" /><span>792 698 858</span></a>
           <a href="tel:+48730340032"><ContactIcon name="phone" /><span>730 340 032</span></a>
         </div>
@@ -45,11 +45,11 @@ import { services } from '../data/services';
           <a class="email-link" href="mailto:kontakt@przemekmiros.pl"><ContactIcon name="mail" /><span>kontakt@przemekmiros.pl</span></a>
         </div>
         <div class="contact-block">
-          <h3>Obszar dzia9ania</h3>
+          <h3>Obszar działania</h3>
           <p>Warszawa i okolice</p>
         </div>
         <div class="contact-map">
-          <div class="leaflet-map" id="contact-leaflet-map" role="img" aria-label="Mapa lokalizacji A2BUD przy ulicy FloksBw 7 w Warszawie"><span>9�adowanie mapy⬦</span></div>
+          <div class="leaflet-map" id="contact-leaflet-map" role="img" aria-label="Mapa lokalizacji A2BUD przy ulicy Floksów 7 w Warszawie"><span>Ładowanie mapy…</span></div>
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2444.5651406028405!2d21.13960477666265!3d52.21494957198312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ed25f3dea2e79%3A0x601227adf13e4071!2sFloks%C3%B3w%207%2C%2004-686%20Warszawa!5e0!3m2!1spl!2spl!4v1795867044723!5m2!1spl!2spl"
             width="600"
@@ -58,26 +58,26 @@ import { services } from '../data/services';
             allowfullscreen
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
-            title="Mapa dojazdu do A2BUD, FloksBw 7 w Warszawie"
+            title="Mapa dojazdu do A2BUD, Floksów 7 w Warszawie"
           ></iframe>
         </div>
       </aside>
-      <form id="contact-form" toolname="request_quote" tooldescription="Przygotuj zapytanie o wycen�" us9ug budowlanych, remontowych lub wyko9czeniowych A2BUD.">
+      <form id="contact-form" toolname="request_quote" tooldescription="Przygotuj zapytanie o wycenę usług budowlanych, remontowych lub wykończeniowych A2BUD.">
         <h2>Opowiedz nam o swoich planach</h2>
-        <div class="form-trap" aria-hidden="true"><label>Nie wype9niaj tego pola<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="form-trap" aria-hidden="true"><label>Nie wypełniaj tego pola<input name="website" tabindex="-1" autocomplete="off" /></label></div>
         <div class="form-grid">
-          <label>Imi�" i nazwisko *<input name="name" autocomplete="name" required maxlength="120" placeholder="Jan Kowalski" toolparamdescription="Imi�" i nazwisko osoby kontaktowej."/></label>
-          <label>Telefon *<input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9\s()\-]{7,25}" title="Podaj numer telefonu (7�25 znakBw: cyfry, spacje, +, nawiasy lub my9:lniki)." placeholder="TwBj numer telefonu" toolparamdescription="Numer telefonu do kontaktu w sprawie wyceny."/></label>
-          <label>E-mail *<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="twoj@email.pl" toolparamdescription="Adres e-mail osoby pytaj�&cej o wycen�"."/></label>
-          <label>Rodzaj us9ugi *<select name="service" id="service" required toolparamdescription="Rodzaj us9ugi, ktBrej dotyczy zapytanie."><option value="">Wybierz us9ug�"</option>{services.map(service => <option value={service.slug}>{service.name}</option>)}<option value="inne">Kilka us9ug / inny zakres</option></select></label>
-          <label class="full">Lokalizacja inwestycji *<input name="location" required maxlength="180" placeholder="Miejscowo9:�! lub dzielnica" toolparamdescription="Miejscowo9:�! lub dzielnica planowanej inwestycji."/></label>
-          <label class="full">Opis planowanych prac *<textarea name="description" required minlength="20" maxlength="2500" rows="5" placeholder="Opisz przestrze9 i planowany zakres prac (min. 20 znakBw)." toolparamdescription="Opis nieruchomo9:ci i planowanego zakresu prac."></textarea></label>
-          <label class="full file-label">Za9�&czniki (opcjonalnie)<input id="attachments" type="file" multiple accept="image/*,.pdf" aria-describedby="attachment-help" toolparamdescription="Opcjonalne zdj�"cia lub dokument PDF dotycz�&cy inwestycji."/></label>
+          <label>Imię i nazwisko *<input name="name" autocomplete="name" required maxlength="120" placeholder="Jan Kowalski" toolparamdescription="Imię i nazwisko osoby kontaktowej."/></label>
+          <label>Telefon *<input name="phone" type="tel" autocomplete="tel" required pattern="[+0-9\s()\-]{7,25}" title="Podaj numer telefonu (7–25 znaków: cyfry, spacje, +, nawiasy lub myślniki)." placeholder="Twój numer telefonu" toolparamdescription="Numer telefonu do kontaktu w sprawie wyceny."/></label>
+          <label>E-mail *<input name="email" type="email" autocomplete="email" required maxlength="160" placeholder="twoj@email.pl" toolparamdescription="Adres e-mail osoby pytającej o wycenę."/></label>
+          <label>Rodzaj usługi *<select name="service" id="service" required toolparamdescription="Rodzaj usługi, której dotyczy zapytanie."><option value="">Wybierz usługę</option>{services.map(service => <option value={service.slug}>{service.name}</option>)}<option value="inne">Kilka usług / inny zakres</option></select></label>
+          <label class="full">Lokalizacja inwestycji *<input name="location" required maxlength="180" placeholder="Miejscowość lub dzielnica" toolparamdescription="Miejscowość lub dzielnica planowanej inwestycji."/></label>
+          <label class="full">Opis planowanych prac *<textarea name="description" required minlength="20" maxlength="2500" rows="5" placeholder="Opisz przestrzeń i planowany zakres prac (min. 20 znaków)." toolparamdescription="Opis nieruchomości i planowanego zakresu prac."></textarea></label>
+          <label class="full file-label">Załączniki (opcjonalnie)<input id="attachments" type="file" multiple accept="image/*,.pdf" aria-describedby="attachment-help" toolparamdescription="Opcjonalne zdjęcia lub dokument PDF dotyczący inwestycji."/></label>
         </div>
-        <p class="form-note">* Pola wymagane. Dane wpisane do formularza pozostaj�& w przegl�&darce do chwili przekazania ich do programu pocztowego. <a href="/polityka-prywatnosci/">Informacje o prywatno9:ci</a>.</p>
-        <button class="button" type="submit">Wy9:lij zapytanie <span>� </span></button>
+        <p class="form-note">* Pola wymagane. Dane wpisane do formularza pozostają w przeglądarce do chwili przekazania ich do programu pocztowego. <a href="/polityka-prywatnosci/">Informacje o prywatności</a>.</p>
+        <button class="button" type="submit">Wyślij zapytanie <span>↗</span></button>
         <p id="form-status" role="status" aria-live="polite"></p>
-        <noscript>W9�&cz JavaScript, aby przygotowa�! wiadomo9:�!, lub napisz bezpo9:rednio na kontakt@przemekmiros.pl.</noscript>
+        <noscript>Włącz JavaScript, aby przygotować wiadomość, lub napisz bezpośrednio na kontakt@przemekmiros.pl.</noscript>
       </form>
     </div>
   </section>
@@ -92,7 +92,7 @@ const leafletMapElement = document.querySelector<HTMLElement>('#contact-leaflet-
 if (leafletMapElement) {
   const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
   const script = document.createElement('script'); script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  script.onload = () => { const L = (window as Window & { L?: any }).L; if (!L) return; const map = L.map(leafletMapElement, { scrollWheelZoom:false }).setView([52.2149496, 21.1396048], 15); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'&copy; OpenStreetMap contributors', maxZoom:19 }).addTo(map); L.marker([52.2149496, 21.1396048]).addTo(map).bindPopup('<strong>A2BUD</strong><br>FloksBw 7, Warszawa').openPopup(); };
+  script.onload = () => { const L = (window as Window & { L?: any }).L; if (!L) return; const map = L.map(leafletMapElement, { scrollWheelZoom:false }).setView([52.2149496, 21.1396048], 15); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'&copy; OpenStreetMap contributors', maxZoom:19 }).addTo(map); L.marker([52.2149496, 21.1396048]).addTo(map).bindPopup('<strong>A2BUD</strong><br>Floksów 7, Warszawa').openPopup(); };
   document.body.appendChild(script);
 }
 form?.addEventListener('submit', async event => {
@@ -102,20 +102,26 @@ form?.addEventListener('submit', async event => {
   const status = document.querySelector<HTMLElement>('#form-status');
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   if (button) button.disabled = true;
-  if (status) status.textContent = 'Wysy9anie wiadomo9:ci⬦';
+  if (status) status.textContent = 'Wysyłanie wiadomości…';
   try {
     const response = await fetch('/api/contact.php', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-    const result = await response.json();
+    const responseText = await response.text();
+    let result: { ok?: boolean; message?: string };
+    try {
+      result = JSON.parse(responseText);
+    } catch {
+      throw new Error(`Serwer zwrócił nieprawidłową odpowiedź (HTTP ${response.status}).`);
+    }
     if (!response.ok || !result.ok) throw new Error(result.message);
     form.reset();
     if (status) status.textContent = result.message;
   } catch (error) {
-    if (status) status.textContent = error instanceof Error ? error.message : 'Nie uda9o si�" wys9a�! wiadomo9:ci. SprBbuj ponownie.';
+    if (status) status.textContent = error instanceof Error ? error.message : 'Nie udało się wysłać wiadomości. Spróbuj ponownie.';
   } finally {
     if (button) button.disabled = false;
   }
 }, { capture: true });
-form?.addEventListener('submit', event => { event.preventDefault(); if(!form.reportValidity()) return; const data = new FormData(form); const files = document.querySelector<HTMLInputElement>('#attachments')?.files; const names = files ? Array.from(files).map(file => file.name).join(', ') : ''; const service = select?.selectedOptions[0]?.textContent || ''; const body = `Dzie9 dobry,\n\nProsz�" o kontakt w sprawie inwestycji.\n\nImi�" i nazwisko: ${data.get('name')}\nTelefon: ${data.get('phone')}\nE-mail: ${data.get('email')}\nUs9uga: ${service}\nLokalizacja: ${data.get('location')}\n\nOpis prac:\n${data.get('description')}${names ? `\n\nPliki do do9�&czenia r�"cznie: ${names}` : ''}`; window.location.href = `mailto:kontakt@przemekmiros.pl?subject=${encodeURIComponent(`Zapytanie A2BUD - ${service}`)}&body=${encodeURIComponent(body)}`; const status = document.querySelector('#form-status'); if(status) status.textContent = 'Przygotowano wiadomo9:�! do otwarcia w programie pocztowym. Zapytanie nie zosta9o wys9ane przez stron�". Sprawd9_ tre9:�!, do9�&cz wybrane pliki i wy9:lij e-mail. Je9:li program si�" nie otworzy9, napisz bezpo9:rednio na kontakt@przemekmiros.pl.'; });
+form?.addEventListener('submit', event => { event.preventDefault(); if(!form.reportValidity()) return; const data = new FormData(form); const files = document.querySelector<HTMLInputElement>('#attachments')?.files; const names = files ? Array.from(files).map(file => file.name).join(', ') : ''; const service = select?.selectedOptions[0]?.textContent || ''; const body = `Dzień dobry,\n\nProszę o kontakt w sprawie inwestycji.\n\nImię i nazwisko: ${data.get('name')}\nTelefon: ${data.get('phone')}\nE-mail: ${data.get('email')}\nUsługa: ${service}\nLokalizacja: ${data.get('location')}\n\nOpis prac:\n${data.get('description')}${names ? `\n\nPliki do dołączenia ręcznie: ${names}` : ''}`; window.location.href = `mailto:kontakt@przemekmiros.pl?subject=${encodeURIComponent(`Zapytanie A2BUD - ${service}`)}&body=${encodeURIComponent(body)}`; const status = document.querySelector('#form-status'); if(status) status.textContent = 'Przygotowano wiadomość do otwarcia w programie pocztowym. Zapytanie nie zostało wysłane przez stronę. Sprawdź treść, dołącz wybrane pliki i wyślij e-mail. Jeśli program się nie otworzył, napisz bezpośrednio na kontakt@przemekmiros.pl.'; });
 </script>
 
 <style>
