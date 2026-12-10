@@ -1,4 +1,4 @@
-﻿<?php
+�<?php
 declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
@@ -6,13 +6,13 @@ header('Cache-Control: no-store');
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
-    echo json_encode(['ok' => false, 'message' => 'Niedozwolona metoda ĹĽÄ…dania.']);
+    echo json_encode(['ok' => false, 'message' => 'Niedozwolona metoda 9=�&dania.']);
     exit;
 }
 
 $honeypot = trim((string) ($_POST['website'] ?? ''));
 if ($honeypot !== '') {
-    echo json_encode(['ok' => true, 'message' => 'DziÄ™kujemy za wiadomoĹ›Ä‡.']);
+    echo json_encode(['ok' => true, 'message' => 'Dzi�"kujemy za wiadomo9:�!.']);
     exit;
 }
 
@@ -25,13 +25,13 @@ $description = trim((string) ($_POST['description'] ?? ''));
 
 if ($name === '' || mb_strlen($name) > 120 || $phone === '' || $email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || $service === '' || $location === '' || mb_strlen($location) > 180 || mb_strlen($description) < 20 || mb_strlen($description) > 2500) {
     http_response_code(422);
-    echo json_encode(['ok' => false, 'message' => 'SprawdĹş wymagane pola formularza.']);
+    echo json_encode(['ok' => false, 'message' => 'Sprawd9_ wymagane pola formularza.']);
     exit;
 }
 
 $recipient = 'kontakt@przemekmiros.pl';
 $subject = 'Zapytanie A2BUD - ' . $service;
-$body = "ImiÄ™ i nazwisko: {$name}\nTelefon: {$phone}\nE-mail: {$email}\nUsĹ‚uga: {$service}\nLokalizacja: {$location}\n\nOpis prac:\n{$description}";
+$body = "Imi�" i nazwisko: {$name}\nTelefon: {$phone}\nE-mail: {$email}\nUs9uga: {$service}\nLokalizacja: {$location}\n\nOpis prac:\n{$description}";
 $headers = [
     'From: formularz@a2bud.pl',
     'Reply-To: ' . $email,
@@ -43,8 +43,8 @@ $sent = mail($recipient, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, i
 
 if (!$sent) {
     http_response_code(503);
-    echo json_encode(['ok' => false, 'message' => 'Nie udaĹ‚o siÄ™ wysĹ‚aÄ‡ wiadomoĹ›ci. SprĂłbuj ponownie lub zadzwoĹ„.']);
+    echo json_encode(['ok' => false, 'message' => 'Nie uda9o si�" wys9a�! wiadomo9:ci. SprBbuj ponownie lub zadzwo9.']);
     exit;
 }
 
-echo json_encode(['ok' => true, 'message' => 'DziÄ™kujemy. WiadomoĹ›Ä‡ zostaĹ‚a wysĹ‚ana.']);
+echo json_encode(['ok' => true, 'message' => 'Dzi�"kujemy. Wiadomo9:�! zosta9a wys9ana.']);

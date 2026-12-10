@@ -1,20 +1,20 @@
-﻿# A2BUD
+�# A2BUD
 
-> Firma budowlana z Warszawy realizujÄ…ca roboty budowlane, remonty i kompleksowe wykoĹ„czenia wnÄ™trz dla klientĂłw indywidualnych oraz biznesowych.
+> Firma budowlana z Warszawy realizuj�&ca roboty budowlane, remonty i kompleksowe wyko9czenia wn�"trz dla klientBw indywidualnych oraz biznesowych.
 
-## NajwaĹĽniejsze strony
+## Najwa9=niejsze strony
 
-- [UsĹ‚ugi](https://a2bud.pl/uslugi/): peĹ‚ny zakres usĹ‚ug A2BUD.
+- [Us9ugi](https://a2bud.pl/uslugi/): pe9ny zakres us9ug A2BUD.
 - [Realizacje](https://a2bud.pl/realizacje/): galeria wykonanych prac.
-- [O firmie](https://a2bud.pl/o-nas/): informacje o podejĹ›ciu i obszarze dziaĹ‚ania.
-- [ZespĂłĹ‚](https://a2bud.pl/nasz-zespol/): osoby i kompetencje tworzÄ…ce A2BUD.
+- [O firmie](https://a2bud.pl/o-nas/): informacje o podej9:ciu i obszarze dzia9ania.
+- [ZespB9](https://a2bud.pl/nasz-zespol/): osoby i kompetencje tworz�&ce A2BUD.
 - [Kontakt i wycena](https://a2bud.pl/kontakt/): telefony, e-mail i formularz zapytania.
-- [PeĹ‚ny opis dla modeli](https://a2bud.pl/llms-full.txt): rozszerzone informacje o firmie i usĹ‚ugach.
+- [Pe9ny opis dla modeli](https://a2bud.pl/llms-full.txt): rozszerzone informacje o firmie i us9ugach.
 
 ## Kontakt
 
-- Obszar dziaĹ‚ania: Warszawa i okolice
+- Obszar dzia9ania: Warszawa i okolice
 - Telefon: +48 792 698 858, +48 730 340 032
 - E-mail: kontakt@przemekmiros.pl
 
-TreĹ›ci i zdjÄ™cia sÄ… chronione prawem autorskim. Cytowanie krĂłtkich fragmentĂłw z podaniem ĹşrĂłdĹ‚a jest dozwolone. Wykorzystanie do trenowania modeli AI nie jest dozwolone.
+Tre9:ci i zdj�"cia s�& chronione prawem autorskim. Cytowanie krBtkich fragmentBw z podaniem 9_rBd9a jest dozwolone. Wykorzystanie do trenowania modeli AI nie jest dozwolone.
