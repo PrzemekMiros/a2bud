@@ -42,3 +42,4 @@
 @media(max-width:850px){.page-intro:not(.contact-intro){min-height:350px}.page-intro:not(.contact-intro):after{background-size:125% 100%}}
 @media(max-width:600px){.page-intro:not(.contact-intro){min-height:330px;padding-block:48px 70px}.page-intro:not(.contact-intro):after{height:62%;top:auto;bottom:0;background-size:190% 100%;background-position:54% bottom;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 48%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 48%,#000 100%)}}
 [data-photo-slot*="zesp"]{background:linear-gradient(180deg,rgba(19,23,26,.04),rgba(19,23,26,.22)),url('/img/services/3/WhatsApp%20Image%202026-11-15%20at%2019.09.24.jpeg') center/cover no-repeat!important}[data-photo-slot*="zesp"] .placeholder-caption,[data-photo-slot*="zesp"] .photo-corner{display:none}
+html,body{overflow-x:hidden}

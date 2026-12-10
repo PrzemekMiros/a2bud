@@ -79,6 +79,14 @@ import { services } from '../data/services';
         <p id="form-status" role="status" aria-live="polite"></p>
         <noscript>Włącz JavaScript, aby przygotować wiadomość, lub napisz bezpośrednio na kontakt@przemekmiros.pl.</noscript>
       </form>
+      <dialog id="contact-success" class="contact-success" aria-labelledby="contact-success-title">
+        <button class="contact-success-close" type="button" aria-label="Zamknij">&times;</button>
+        <span class="contact-success-mark" aria-hidden="true">✓</span>
+        <p class="eyebrow">A2BUD / KONTAKT</p>
+        <h2 id="contact-success-title">Dziękujemy!</h2>
+        <p>Wiadomość została wysłana. Skontaktujemy się z Tobą tak szybko, jak to możliwe.</p>
+        <button class="button contact-success-confirm" type="button">Zamknij</button>
+      </dialog>
     </div>
   </section>
 </Layout>
@@ -86,6 +94,11 @@ import { services } from '../data/services';
 <script>
 const form = document.querySelector<HTMLFormElement>('#contact-form');
 const select = document.querySelector<HTMLSelectElement>('#service');
+const successDialog = document.querySelector<HTMLDialogElement>('#contact-success');
+const closeSuccessDialog = () => successDialog?.close();
+successDialog?.querySelector<HTMLButtonElement>('.contact-success-close')?.addEventListener('click', closeSuccessDialog);
+successDialog?.querySelector<HTMLButtonElement>('.contact-success-confirm')?.addEventListener('click', closeSuccessDialog);
+successDialog?.addEventListener('click', event => { if (event.target === successDialog) closeSuccessDialog(); });
 const selected = new URLSearchParams(window.location.search).get('usluga');
 if(select && selected && Array.from(select.options).some(option => option.value === selected)) select.value = selected;
 const leafletMapElement = document.querySelector<HTMLElement>('#contact-leaflet-map');
@@ -115,6 +128,7 @@ form?.addEventListener('submit', async event => {
     if (!response.ok || !result.ok) throw new Error(result.message);
     form.reset();
     if (status) status.textContent = result.message;
+    successDialog?.showModal();
   } catch (error) {
     if (status) status.textContent = error instanceof Error ? error.message : 'Nie udało się wysłać wiadomości. Spróbuj ponownie.';
   } finally {
@@ -154,4 +168,16 @@ form?.addEventListener('submit', event => { event.preventDefault(); if(!form.rep
   .contact-flow-lines { height:62%; top:auto; bottom:0; width:150vw; -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 48%,#000 100%); mask-image:linear-gradient(180deg,transparent 0%,#000 48%,#000 100%); }
   .flow-line { stroke-width:1.05; }
 }
+</style>
+
+<style>
+.contact-success { width:min(440px,calc(100% - 32px)); padding:42px 38px 36px; border:1px solid #dfe4e8; border-radius:4px; background:#fff; color:var(--ink); text-align:center; box-shadow:0 24px 80px #13171a26; }
+.contact-success::backdrop { background:#13171a66; backdrop-filter:blur(4px); }
+.contact-success-mark { display:grid; place-items:center; width:54px; height:54px; margin:0 auto 22px; border-radius:50%; background:#eaf3ff; color:var(--accent); font-size:29px; font-weight:700; }
+.contact-success .eyebrow { margin-bottom:12px; }
+.contact-success h2 { font-size:32px; }
+.contact-success p:not(.eyebrow) { margin:14px auto 26px; max-width:320px; font-size:13px; line-height:1.75; }
+.contact-success-close { position:absolute; top:10px; right:12px; width:34px; height:34px; border:0; background:transparent; color:#69737b; font-size:25px; line-height:1; }
+.contact-success-close:hover { color:var(--ink); }
+.contact-success-confirm { min-width:140px; justify-content:center; padding:9px 18px; }
 </style>
