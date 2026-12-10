@@ -1,7 +1,7 @@
-# Kontakt i wycena A2BUD
+﻿# Kontakt i wycena A2BUD
 
-A2BUD obsługuje Warszawę i okolice. Zapytania o zakres prac i wycenę można przesłać przez stronę kontaktową.
+A2BUD obsĹ‚uguje WarszawÄ™ i okolice. Zapytania o zakres prac i wycenÄ™ moĹĽna przesĹ‚aÄ‡ przez stronÄ™ kontaktowÄ….
 
 Kontakt: https://a2bud.pl/kontakt/
 Telefon: +48 792 698 858, +48 730 340 032
-E-mail: biuro01.a2bud@gmail.com
+E-mail: kontakt@przemekmiros.pl

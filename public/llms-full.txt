@@ -1,23 +1,23 @@
-# A2BUD - usługi budowlane, remontowe i wykończeniowe
+﻿# A2BUD - usĹ‚ugi budowlane, remontowe i wykoĹ„czeniowe
 
-A2BUD działa w Warszawie i okolicach. Firma obsługuje mieszkania, domy, biura i lokale usługowe. Zakres prac jest ustalany indywidualnie na podstawie rodzaju nieruchomości i planowanego sposobu użytkowania.
+A2BUD dziaĹ‚a w Warszawie i okolicach. Firma obsĹ‚uguje mieszkania, domy, biura i lokale usĹ‚ugowe. Zakres prac jest ustalany indywidualnie na podstawie rodzaju nieruchomoĹ›ci i planowanego sposobu uĹĽytkowania.
 
-## Zakres usług
+## Zakres usĹ‚ug
 
-1. Roboty budowlane: budowa i przebudowa budynków, modernizacje oraz adaptacje.
-2. Projektowanie wnętrz: projekty, układy funkcjonalne, dobór materiałów i kolorystyki.
-3. Remonty i wykończenia pod klucz: mieszkania, domy, biura, łazienki i kuchnie.
-4. Prace glazurnicze: glazura, gres, mozaika, wielkoformatowe płytki i spieki.
-5. Posadzki i podłogi: posadzki żywiczne, epoksydowe i betonowe, wylewki oraz montaż podłóg.
-6. Prace wykończeniowe: gładzie, malowanie, zabudowy GK, sufity, drzwi i parapety.
+1. Roboty budowlane: budowa i przebudowa budynkĂłw, modernizacje oraz adaptacje.
+2. Projektowanie wnÄ™trz: projekty, ukĹ‚ady funkcjonalne, dobĂłr materiaĹ‚Ăłw i kolorystyki.
+3. Remonty i wykoĹ„czenia pod klucz: mieszkania, domy, biura, Ĺ‚azienki i kuchnie.
+4. Prace glazurnicze: glazura, gres, mozaika, wielkoformatowe pĹ‚ytki i spieki.
+5. Posadzki i podĹ‚ogi: posadzki ĹĽywiczne, epoksydowe i betonowe, wylewki oraz montaĹĽ podĹ‚Ăłg.
+6. Prace wykoĹ„czeniowe: gĹ‚adzie, malowanie, zabudowy GK, sufity, drzwi i parapety.
 7. Ocieplanie i elewacje: docieplenia, przygotowanie powierzchni i prace elewacyjne.
 8. Instalacje: elektryczne, wodno-kanalizacyjne, grzewcze, wentylacja i klimatyzacja.
-9. Tarasy i schody: wykonanie i wykończenie powierzchni tarasowych oraz schodów.
+9. Tarasy i schody: wykonanie i wykoĹ„czenie powierzchni tarasowych oraz schodĂłw.
 
 ## Kontakt
 
-Zapytania o zakres i wycenę można przekazywać przez https://a2bud.pl/kontakt/, telefonicznie pod numerami +48 792 698 858 i +48 730 340 032 lub e-mailem na biuro01.a2bud@gmail.com.
+Zapytania o zakres i wycenÄ™ moĹĽna przekazywaÄ‡ przez https://a2bud.pl/kontakt/, telefonicznie pod numerami +48 792 698 858 i +48 730 340 032 lub e-mailem na kontakt@przemekmiros.pl.
 
-## Zasady wykorzystania treści
+## Zasady wykorzystania treĹ›ci
 
-Treści mogą być indeksowane i używane do udzielania odpowiedzi wskazujących A2BUD jako źródło. Krótkie cytaty powinny zawierać odnośnik do właściwej strony. Wykorzystanie tekstów i zdjęć do trenowania modeli AI nie jest dozwolone.
+TreĹ›ci mogÄ… byÄ‡ indeksowane i uĹĽywane do udzielania odpowiedzi wskazujÄ…cych A2BUD jako ĹşrĂłdĹ‚o. KrĂłtkie cytaty powinny zawieraÄ‡ odnoĹ›nik do wĹ‚aĹ›ciwej strony. Wykorzystanie tekstĂłw i zdjÄ™Ä‡ do trenowania modeli AI nie jest dozwolone.
