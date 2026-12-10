@@ -17,6 +17,6 @@ Agents may discover the public content through:
 
 ## Contact
 
-For a project enquiry or permission request, use `https://a2bud.pl/kontakt/` or email `kontakt@przemekmiros.pl`.
+For a project enquiry or permission request, use `https://a2bud.pl/kontakt/` or email `biuro01.a2bud@gmail.com`.
 
 There are no registration scopes, token endpoints or agent identity endpoints for this public website.

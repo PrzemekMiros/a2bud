@@ -42,7 +42,7 @@ if ($name === '' || text_length($name) > 120 || $phone === '' || $email === '' |
     exit;
 }
 
-$recipient = 'kontakt@przemekmiros.pl';
+$recipient = 'biuro01.a2bud@gmail.com';
 $subject = 'Zapytanie A2BUD - ' . $service;
 $body = "Imię i nazwisko: {$name}\nTelefon: {$phone}\nE-mail: {$email}\nUsługa: {$service}\nLokalizacja: {$location}\n\nOpis prac:\n{$description}";
 $headers = [
