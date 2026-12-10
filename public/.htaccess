@@ -4,7 +4,7 @@ AddType text/markdown .md
 AddType text/markdown .txt
 
 <IfModule mod_headers.c>
-  Header always set Link "<https://a2bud.pl/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", <https://a2bud.pl/llms.txt>; rel=\"alternate\"; type=\"text/markdown\", <https://a2bud.pl/auth.md>; rel=\"describedby\"; type=\"text/markdown\", <https://a2bud.pl/.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\""
+  Header always set Link "<https://a2bud.pl/sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", <https://a2bud.pl/llms.txt>; rel=\"alternate\"; type=\"text/markdown\", <https://a2bud.pl/.well-known/ard.json>; rel=\"ard\"; type=\"application/json\", <https://a2bud.pl/auth.md>; rel=\"describedby\"; type=\"text/markdown\", <https://a2bud.pl/.well-known/agent-skills/index.json>; rel=\"describedby\"; type=\"application/json\""
   Header append Vary Accept
 </IfModule>
 

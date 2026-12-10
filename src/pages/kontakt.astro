@@ -49,6 +49,7 @@ import { services } from '../data/services';
           <p>Warszawa i okolice</p>
         </div>
         <div class="contact-map">
+          <div class="leaflet-map" id="contact-leaflet-map" role="img" aria-label="Mapa lokalizacji A2BUD przy ulicy Floksów 7 w Warszawie"><span>Ładowanie mapy…</span></div>
           <iframe
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2444.5651406028405!2d21.13960477666265!3d52.21494957198312!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ed25f3dea2e79%3A0x601227adf13e4071!2sFloks%C3%B3w%207%2C%2004-686%20Warszawa!5e0!3m2!1spl!2spl!4v1795867044723!5m2!1spl!2spl"
             width="600"
@@ -86,12 +87,19 @@ const form = document.querySelector<HTMLFormElement>('#contact-form');
 const select = document.querySelector<HTMLSelectElement>('#service');
 const selected = new URLSearchParams(window.location.search).get('usluga');
 if(select && selected && Array.from(select.options).some(option => option.value === selected)) select.value = selected;
+const leafletMapElement = document.querySelector<HTMLElement>('#contact-leaflet-map');
+if (leafletMapElement) {
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(css);
+  const script = document.createElement('script'); script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  script.onload = () => { const L = (window as Window & { L?: any }).L; if (!L) return; const map = L.map(leafletMapElement, { scrollWheelZoom:false }).setView([52.2149496, 21.1396048], 15); L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution:'&copy; OpenStreetMap &copy; CARTO', maxZoom:20 }).addTo(map); L.marker([52.2149496, 21.1396048]).addTo(map).bindPopup('<strong>A2BUD</strong><br>Floksów 7, Warszawa').openPopup(); };
+  document.body.appendChild(script);
+}
 form?.addEventListener('submit', event => { event.preventDefault(); if(!form.reportValidity()) return; const data = new FormData(form); const files = document.querySelector<HTMLInputElement>('#attachments')?.files; const names = files ? Array.from(files).map(file => file.name).join(', ') : ''; const service = select?.selectedOptions[0]?.textContent || ''; const body = `Dzień dobry,\n\nProszę o kontakt w sprawie inwestycji.\n\nImię i nazwisko: ${data.get('name')}\nTelefon: ${data.get('phone')}\nE-mail: ${data.get('email')}\nUsługa: ${service}\nLokalizacja: ${data.get('location')}\n\nOpis prac:\n${data.get('description')}${names ? `\n\nPliki do dołączenia ręcznie: ${names}` : ''}`; window.location.href = `mailto:biuro01.a2bud@gmail.com?subject=${encodeURIComponent(`Zapytanie A2BUD - ${service}`)}&body=${encodeURIComponent(body)}`; const status = document.querySelector('#form-status'); if(status) status.textContent = 'Przygotowano wiadomość do otwarcia w programie pocztowym. Zapytanie nie zostało wysłane przez stronę. Sprawdź treść, dołącz wybrane pliki i wyślij e-mail. Jeśli program się nie otworzył, napisz bezpośrednio na biuro01.a2bud@gmail.com.'; });
 </script>
 
 <style>
-.contact-intro { display:flex; align-items:center; min-height:480px; position:relative; overflow:visible; isolation:isolate; }
-.contact-intro-copy { position:relative; z-index:2; width:min(68%,820px); padding:35px 54px 35px 0; }
+.contact-intro { display:flex; align-items:center; min-height:400px; position:relative; overflow:visible; isolation:isolate; }
+.contact-intro-copy { position:relative; z-index:2; width:min(68%,820px); }
 .contact-intro-copy>p:last-child { max-width:660px; font-size:15px; margin-bottom:0; }
 .contact-flow-lines { position:absolute; z-index:0; top:0; bottom:0; left:50%; width:100vw; height:100%; transform:translateX(-50%); overflow:visible; pointer-events:none; -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 48%,#000 62%,#000 100%); mask-image:linear-gradient(90deg,transparent 0%,transparent 48%,#000 62%,#000 100%); }
 .flow-line { fill:none; vector-effect:non-scaling-stroke; stroke-width:1.2; stroke-linecap:round; stroke-linejoin:round; }
@@ -100,13 +108,19 @@ form?.addEventListener('submit', event => { event.preventDefault(); if(!form.rep
 .flow-line-fade { stroke:#13171a; opacity:.06; }
 .contact-block a { display:flex; align-items:center; gap:12px; }
 .contact-block a span { min-width:0; overflow-wrap:anywhere; }
-.contact-map { width:100%; margin-top:28px; overflow:hidden; border:1px solid var(--line); background:#e9ebeb; aspect-ratio:4/3; }
-.contact-map iframe { display:block; width:100%; height:100%; }
+.contact-map { position:relative; width:100%; margin-top:28px; overflow:hidden; border:1px solid rgba(19,23,26,.18); border-radius:18px; background:#e9ebeb; aspect-ratio:4/3; box-shadow:0 18px 45px rgba(19,23,26,.13); isolation:isolate; }
+.contact-map::after { content:""; position:absolute; inset:0; border:1px solid rgba(255,255,255,.32); border-radius:inherit; pointer-events:none; z-index:1; }
+.contact-map iframe { display:block; width:100%; height:100%; border:0; filter:saturate(.82) contrast(1.02); }
+.contact-map iframe { display:none; }
+.leaflet-map { width:100%; height:100%; min-height:340px; color:#52606d; font-size:13px; }
+.leaflet-map>span { display:grid; place-items:center; height:100%; min-height:340px; }
+.leaflet-map .leaflet-container { width:100%; height:100%; min-height:340px; font:inherit; filter:saturate(.82) contrast(1.02); }
 @media(max-width:850px) {
   .contact-intro { min-height:410px; }
   .contact-intro-copy { width:76%; }
 }
 @media(max-width:600px) {
+  .contact-map { margin-top:22px; border-radius:14px; aspect-ratio:1/1; box-shadow:0 12px 30px rgba(19,23,26,.11); }
   .contact-intro { padding-block:48px 78px; min-height:390px; align-items:start; }
   .contact-intro-copy { width:100%; padding:0 0 28px; }
   .contact-flow-lines { height:62%; top:auto; bottom:0; width:150vw; -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 48%,#000 100%); mask-image:linear-gradient(180deg,transparent 0%,#000 48%,#000 100%); }

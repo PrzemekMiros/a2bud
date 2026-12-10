@@ -99,7 +99,7 @@
   document.querySelectorAll('[data-cookie-open]').forEach(button => button.addEventListener('click', open));
   window.addEventListener('a2bud:consent', sync);
   // Keep the privacy policy readable without requiring a prior choice.
-  if (!api.get() && !location.pathname.startsWith('/polityka-prywatnosci')) open();
+  if (!api.get() && !location.pathname.startsWith('/polityka-prywatnosci')) requestAnimationFrame(() => setTimeout(open, 0));
 })();
 </script>
 

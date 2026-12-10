@@ -1,0 +1,30 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "name": "A2BUD",
+    "url": "https://a2bud.pl/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:a2bud.pl:web:services",
+      "displayName": "Usługi A2BUD",
+      "description": "Zakres usług budowlanych, remontowych i wykończeniowych w Warszawie i okolicach.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://a2bud.pl/ai/services.md"
+    },
+    {
+      "identifier": "urn:air:a2bud.pl:web:portfolio",
+      "displayName": "Realizacje A2BUD",
+      "description": "Galeria realizacji budowlanych, remontowych i wykończeniowych.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://a2bud.pl/ai/portfolio.md"
+    },
+    {
+      "identifier": "urn:air:a2bud.pl:web:contact",
+      "displayName": "Kontakt i wycena",
+      "description": "Dane kontaktowe i formularz przygotowujący zapytanie o wycenę.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://a2bud.pl/ai/contact.md"
+    }
+  ]
+}

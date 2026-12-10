@@ -20,9 +20,9 @@ const stages = [
     </div>
 
     <div class="stage-gallery" aria-label="Zakres realizacji A2BUD">
-      {stages.map((stage) => (
+      {stages.map((stage, index) => (
         <article class="stage-card">
-          <img src={stage.src} alt={stage.alt} width={stage.width} height={stage.height} loading="eager" decoding="async" />
+          <img src={stage.src} alt={stage.alt} width={stage.width} height={stage.height} loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'auto'} decoding="async" />
         </article>
       ))}
     </div>
