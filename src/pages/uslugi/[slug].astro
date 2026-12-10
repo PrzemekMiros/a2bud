@@ -11,7 +11,7 @@ export function getStaticPaths() {
 }
 
 const { service, i } = Astro.props;
-const related = [services[(i + 1) % services.length], services[(i + 2) % services.length]];
+const related = [services[(i + 1) % services.length], services[(i + 2) % services.length], services[(i + 3) % services.length], services[(i + 4) % services.length]];
 const gallery = getServiceGallery(service.slug);
 ---
 <Layout title={`${service.name} Warszawa | A2BUD`} description={`${service.description} A2BUD - Warszawa i okolice. Skontaktuj się z nami i omów zakres prac.`}>
@@ -28,7 +28,6 @@ const gallery = getServiceGallery(service.slug);
         <p class="eyebrow">WARSZAWA I OKOLICE</p>
         <h2><span class="heading-first-line">Zakres, który odpowiada</span><br/>Twoim potrzebom</h2>
         <p>{service.description}</p>
-        <h3>Zakres prac</h3>
         <ul class="scope-list">{service.scope.map(item => <li>{item}</li>)}</ul>
         <a class="button" href={`/kontakt/?usluga=${service.slug}`}>Zapytaj o wycenę <span>↗</span></a>
       </div>
@@ -67,7 +66,6 @@ const gallery = getServiceGallery(service.slug);
       <p>Zakres oraz dobór rozwiązań ustalamy indywidualnie, uwzględniając stan nieruchomości i planowany sposób użytkowania.</p>
     </div>
     <div>
-      <h2 class="small-heading">Powiązane usługi</h2>
       {related.map(item => <a class="related-link" href={`/uslugi/${item.slug}/`}>{item.name}<span>↗</span></a>)}
     </div>
   </section>

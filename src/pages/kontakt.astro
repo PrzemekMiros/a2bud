@@ -72,7 +72,7 @@ import { services } from '../data/services';
           <label>Rodzaj usługi *<select name="service" id="service" required toolparamdescription="Rodzaj usługi, której dotyczy zapytanie."><option value="">Wybierz usługę</option>{services.map(service => <option value={service.slug}>{service.name}</option>)}<option value="inne">Kilka usług / inny zakres</option></select></label>
           <label class="full">Lokalizacja inwestycji *<input name="location" required maxlength="180" placeholder="Miejscowość lub dzielnica" toolparamdescription="Miejscowość lub dzielnica planowanej inwestycji."/></label>
           <label class="full">Opis planowanych prac *<textarea name="description" required minlength="20" maxlength="2500" rows="5" placeholder="Opisz przestrzeń i planowany zakres prac (min. 20 znaków)." toolparamdescription="Opis nieruchomości i planowanego zakresu prac."></textarea></label>
-          <label class="full file-label">Załączniki (opcjonalnie)<input id="attachments" type="file" multiple accept="image/*,.pdf" aria-describedby="attachment-help" toolparamdescription="Opcjonalne zdjęcia lub dokument PDF dotyczący inwestycji."/></label>
+          <label class="full file-label">Załączniki (opcjonalnie)<input id="attachments" name="attachments[]" type="file" multiple accept="image/*,.pdf" aria-describedby="attachment-help" toolparamdescription="Opcjonalne zdjęcia lub dokument PDF dotyczący inwestycji."/></label>
         </div>
         <p class="form-note">* Pola wymagane. Dane wpisane do formularza pozostają w przeglądarce do chwili przekazania ich do programu pocztowego. <a href="/polityka-prywatnosci/">Informacje o prywatności</a>.</p>
         <button class="button" type="submit">Wyślij zapytanie <span>↗</span></button>
