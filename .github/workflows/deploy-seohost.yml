@@ -35,7 +35,7 @@ jobs:
         run: npm run build
 
       - name: Upload dist to SEOHOST via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.6
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.SEOHOST_FTP_SERVER }}
           username: ${{ secrets.SEOHOST_FTP_USERNAME }}
@@ -44,5 +44,6 @@ jobs:
           local-dir: ./dist/
           protocol: ftp
           security: loose
+          timeout: 60000
           dangerous-clean-slate: false
           log-level: standard
